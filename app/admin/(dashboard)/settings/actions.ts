@@ -38,7 +38,7 @@ export async function updateRestaurantConfigAction(data: UpdateRestaurantConfigI
 
         revalidatePath("/admin/settings");
         revalidatePath("/admin/dashboard");
-        revalidatePath("/");
+        revalidatePath("/", "layout");
 
         return {
             success: true as const,

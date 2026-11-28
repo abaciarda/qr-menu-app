@@ -112,6 +112,7 @@ export async function createCategoryAction(data: CreateCategoryInput) {
         });
 
         revalidatePath("/admin/categories");
+        revalidatePath("/", "layout");
 
         return {
             success: true as const,
@@ -161,6 +162,7 @@ export async function updateCategoryAction(data: UpdateCategoryInput) {
         }
 
         revalidatePath("/admin/categories");
+        revalidatePath("/", "layout");
 
         return {
             success: true as const,
@@ -186,6 +188,7 @@ export async function toggleCategoryAction(id: number, isActive: boolean) {
     try {
         await db.orm.public.Category.where({ id }).update({ isActive });
         revalidatePath("/admin/categories");
+        revalidatePath("/", "layout");
         return { success: true as const };
     } catch {
         return { success: false as const, error: "Failed to toggle category visibility." };
@@ -196,6 +199,7 @@ export async function deleteCategoryAction(id: number) {
     try {
         await db.orm.public.Category.where({ id }).delete();
         revalidatePath("/admin/categories");
+        revalidatePath("/", "layout");
         return { success: true as const };
     } catch {
         return { success: false as const, error: "Failed to delete category." };
@@ -247,6 +251,7 @@ export async function createOptionGroupAction(data: CreateOptionGroupInput) {
         }
 
         revalidatePath("/admin/categories");
+        revalidatePath("/", "layout");
 
         return {
             success: true as const,
@@ -272,6 +277,7 @@ export async function deleteOptionGroupAction(id: number) {
     try {
         await db.orm.public.OptionGroup.where({ id }).delete();
         revalidatePath("/admin/categories");
+        revalidatePath("/", "layout");
         return { success: true as const };
     } catch {
         return { success: false as const, error: "Failed to delete option group." };

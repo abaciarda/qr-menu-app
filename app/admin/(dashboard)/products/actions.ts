@@ -44,7 +44,7 @@ export async function createProductAction(data: CreateProductInput) {
 
         revalidatePath("/admin/products");
         revalidatePath("/admin/dashboard");
-        revalidatePath("/");
+        revalidatePath("/", "layout");
         return {
             success: true,
             product: {
@@ -100,7 +100,7 @@ export async function updateProductAction(data: UpdateProductInput) {
         revalidatePath("/admin/products");
         revalidatePath(`/admin/products/${id}/edit`);
         revalidatePath("/admin/dashboard");
-        revalidatePath("/");
+        revalidatePath("/", "layout");
 
         return {
             success: true,
@@ -128,7 +128,7 @@ export async function toggleProductStockAction(id: number, isAvailable: boolean)
         await db.orm.public.Product.where({ id }).update({ isAvailable });
         revalidatePath("/admin/products");
         revalidatePath("/admin/dashboard");
-        revalidatePath("/");
+        revalidatePath("/", "layout");
         return { success: true }
     } catch (error) {
         return { success: false, error: "Failed to update stock status." }
@@ -140,7 +140,7 @@ export async function deleteProduct(id: number) {
         await db.orm.public.Product.where({ id }).delete();
         revalidatePath("/admin/products");
         revalidatePath("/admin/dashboard");
-        revalidatePath("/");
+        revalidatePath("/", "layout");
         return { success: true }
     } catch (error) {
         return { success: false, error: "Failed to delete product." };
